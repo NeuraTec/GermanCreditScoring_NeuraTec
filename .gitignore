@@ -1,19 +1,20 @@
-# Entorno virtual
+# entorno virtual
 .venv/
 
-# Archivos temporales de Python
+# python
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
 
-# Logs
+# logs
 logs/
 
-# Resultados generados: conservar estructura, ignorar contenido
-/artifacts/**
-!/artifacts/
-!/artifacts/**/
-!/artifacts/**/.gitkeep
+# resultados generados
+artifacts/
 
-# Datos
+# datos
 data/raw/*.csv
 data/processed/
+
+# sistema
+.DS_Store
