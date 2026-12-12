@@ -1,0 +1,13 @@
+numpy
+pandas
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+lightgbm==4.7.0
+matplotlib
+seaborn
+scipy
+PyYAML
+joblib
+shap
+streamlit
+plotly

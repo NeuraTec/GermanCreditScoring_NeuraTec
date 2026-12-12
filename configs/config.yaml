@@ -1,0 +1,171 @@
+
+# ============================================================
+# GERMAN CREDIT SCORING - NEURATEC
+# CONFIGURACIÓN GENERAL
+# ============================================================
+
+# ------------------------------------------------------------
+# CONFIGURACIÓN GLOBAL
+# ------------------------------------------------------------
+
+random_state: 42
+
+target: Risk
+
+# ------------------------------------------------------------
+# RUTAS DEL PROYECTO
+# ------------------------------------------------------------
+
+paths:
+
+  dataset: data/raw/german_credit_data.csv
+
+  processed_data: data/processed/german_credit_preparado.csv
+
+  models: artifacts/models
+
+  model_final: artifacts/models/mejor_modelo.pkl
+
+  metrics: artifacts/metrics
+
+  reports: artifacts/reports
+
+  explainability: artifacts/explainability
+
+  feature_selection: artifacts/feature_selection
+
+
+# ------------------------------------------------------------
+# DIVISIÓN TRAIN / TEST
+# ------------------------------------------------------------
+
+split:
+
+  test_size: 0.20
+
+  cv_folds: 5
+
+
+# ------------------------------------------------------------
+# VALIDACIÓN CRUZADA
+# ------------------------------------------------------------
+
+cross_validation:
+
+  n_splits: 5
+
+  n_repeats: 10
+
+  scoring:
+    principal: f2
+    secundario: pr_auc
+    complementario: roc_auc
+
+
+# ------------------------------------------------------------
+# SELECCIÓN DE VARIABLES
+# ------------------------------------------------------------
+
+feature_selection:
+
+  enabled: true
+
+  threshold: median
+
+
+# ------------------------------------------------------------
+# SELECCIÓN DE MODELOS
+# ------------------------------------------------------------
+
+model_selection:
+
+  tolerance_f2: 0.01
+
+  primary_metric: f2
+
+  secondary_metric: pr_auc
+
+  complementary_metric: roc_auc
+
+  stability_metric: f2_std
+
+  wilcoxon:
+
+    enabled: true
+
+    alpha: 0.05
+
+
+# ------------------------------------------------------------
+# UMBRAL DE CLASIFICACIÓN
+# ------------------------------------------------------------
+
+threshold:
+
+  beta: 2.0
+
+  rango:
+
+    inicio: 0.20
+
+    fin: 0.80
+
+    paso: 0.02
+
+
+# ------------------------------------------------------------
+# EXPERIMENTOS
+# ------------------------------------------------------------
+
+experiments:
+
+  - name: baseline
+
+    description: Variables originales
+
+    features:
+
+      cuota: false
+
+      log_monto: false
+
+      tramos_duracion: false
+
+
+  - name: monthly_payment
+
+    description: Variables originales mas cuota mensual
+
+    features:
+
+      cuota: true
+
+      log_monto: false
+
+      tramos_duracion: false
+
+
+  - name: monthly_payment_log
+
+    description: Variables originales mas cuota y transformacion logaritmica
+
+    features:
+
+      cuota: true
+
+      log_monto: true
+
+      tramos_duracion: false
+
+
+  - name: all_features
+
+    description: Todas las variables derivadas
+
+    features:
+
+      cuota: true
+
+      log_monto: true
+
+      tramos_duracion: true
