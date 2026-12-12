@@ -1,7 +1,19 @@
+# Entorno virtual
 .venv/
+
+# Archivos temporales de Python
 __pycache__/
 *.pyc
+
+# Logs
 logs/
-artifacts/
+
+# Resultados generados: conservar estructura, ignorar contenido
+/artifacts/**
+!/artifacts/
+!/artifacts/**/
+!/artifacts/**/.gitkeep
+
+# Datos
 data/raw/*.csv
 data/processed/
